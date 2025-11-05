@@ -1,0 +1,7 @@
+{
+  "include": ["src"],
+  "exclude": ["**/__pycache__", "**/.venv", "**/venv"],
+  "reportMissingModuleSource": false,
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "basic"
+}

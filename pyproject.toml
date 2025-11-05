@@ -1,0 +1,101 @@
+[project]
+name = "template-fastapi"
+version = "0.1.0"
+description = "FastAPI Template Project"
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.120.4,<0.121.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "alembic (>=1.17.1,<2.0.0)",
+    "python-jose[cryptography] (>=3.3.0,<4.0.0)",
+    "passlib[bcrypt] (>=1.7.4,<2.0.0)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)",
+    "email-validator (>=2.3.0,<3.0.0)",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+]
+
+[tool.poetry]
+packages = [{include = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# Ruff - Linter e Formatter
+[tool.ruff]
+# Linha de comprimento padrão
+line-length = 100
+# Índice de Python
+target-version = "py314"
+# Diretórios para excluir
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    "*.egg-info",
+    "data",
+    "migrations",
+]
+
+[tool.ruff.lint]
+# Habilita regras recomendadas
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "ARG", # flake8-unused-arguments
+    "SIM", # flake8-simplify
+    "TCH", # flake8-type-checking
+    "PTH", # flake8-use-pathlib
+    "ERA", # eradicate
+    "PD",  # pandas-vet
+    "PGH", # pygrep-hooks
+    "PL",  # Pylint
+    "TRY", # tryceratops
+    "RUF", # Ruff-specific rules
+]
+# Ignora algumas regras específicas
+ignore = [
+    "E501",  # line too long (manipulado pelo formatter)
+    "PLR0913", # too many arguments
+    "TC002", # type-checking imports - não queremos isso em testes
+    "TC003", # type-checking imports (datetime, etc) - preferimos imports diretos
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # permite imports não utilizados em __init__.py
+"tests/**/*.py" = ["TC002"]  # permite imports normais em testes
+
+[tool.ruff.format]
+# Usa aspas duplas por padrão
+quote-style = "double"
+# Usa indentação de 4 espaços
+indent-style = "space"
+# Usa vírgula final quando possível
+skip-magic-trailing-comma = false
+# Linha de comprimento
+line-ending = "auto"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.14.3,<0.15.0)",
+    "pytest (>=8.4.2,<9.0.0)",
+    "httpx (>=0.28.1,<0.29.0)"
+]

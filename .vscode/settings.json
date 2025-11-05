@@ -1,0 +1,31 @@
+{
+  // Esconde arquivos e pastas desnecessários
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true,
+    "**/__init__.py": true
+  },
+  // Esconde nas buscas também
+  "search.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/__init__.py": true
+  },
+  // Formatação básica
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  // Configuração do Ruff
+  "ruff.enable": true,
+  "ruff.format.enable": true,
+  // Configuração do Python
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.typeCheckingMode": "basic",
+  // Configuração do Pyright
+  "pyrightconfig.detectPyrightConfig": true
+}
