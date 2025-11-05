@@ -46,18 +46,35 @@ class SecuritySettings(BaseSettings):
 security_settings = SecuritySettings()
 
 
+# Bcrypt has a 72 byte limit
+BCRYPT_MAX_PASSWORD_LENGTH = 72
+
+
+def _truncate_password_for_bcrypt(password: str) -> str:
+    """
+    Truncate password to 72 bytes for bcrypt compatibility
+    """
+    password_bytes = password.encode("utf-8")
+    if len(password_bytes) > BCRYPT_MAX_PASSWORD_LENGTH:
+        password_bytes = password_bytes[:BCRYPT_MAX_PASSWORD_LENGTH]
+    return password_bytes.decode("utf-8", errors="ignore")
+
+
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """
     Verify a password against a hash
     """
-    return pwd_context.verify(plain_password, hashed_password)
+    truncated_password = _truncate_password_for_bcrypt(plain_password)
+    return pwd_context.verify(truncated_password, hashed_password)
 
 
 def get_password_hash(password: str) -> str:
     """
     Hash a password
+    Bcrypt has a 72 byte limit, so we truncate if necessary
     """
-    return pwd_context.hash(password)
+    truncated_password = _truncate_password_for_bcrypt(password)
+    return pwd_context.hash(truncated_password)
 
 
 def create_access_token(data: dict[str, Any], expires_delta: timedelta | None = None) -> str:

@@ -1,32 +1,29 @@
 from __future__ import annotations
 
 from http import HTTPStatus
-from typing import TYPE_CHECKING
 
 from fastapi import APIRouter, HTTPException, Response
 
 from src.controllers.auth.login_controller import create_access_token_for_user, login_controller
 from src.core.exceptions import InvalidCredentialsError
 from src.core.security import security_settings
+from src.models.postgre.settings.dependencies import UserRepositoryDep
 from src.views.schemas.user_schema import LoginSchema, UserResponseSchema
-
-if TYPE_CHECKING:
-    from src.models.postgre.settings.dependencies import SessionDep
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @router.post("/login", response_model=UserResponseSchema)
-def login(
+async def login(
     login_data: LoginSchema,
     response: Response,
-    session: SessionDep,
+    repository: UserRepositoryDep,
 ) -> UserResponseSchema:
     """
     Login user and set JWT cookie
     """
     try:
-        user = login_controller(login_data, session)
+        user = await login_controller(login_data, repository)
     except InvalidCredentialsError as e:
         raise HTTPException(
             status_code=HTTPStatus.UNAUTHORIZED,
